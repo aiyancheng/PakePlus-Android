@@ -292,7 +292,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
 .kunit > span { margin-right: 3px; }
 .kunit button { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 8px; min-width: 34px; padding: 5px 8px; font-size: 11.5px; color: var(--ink-soft); }
 .kunit button.is-active { background: var(--brand-soft); border-color: #c1d9cd; color: var(--brand-deep); font-weight: 700; }
-.eyes-dual { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+.eyes-dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .eye-panel {
   min-width: 0; border: 1px solid #e8e1d3; border-radius: 15px; padding: 12px;
   background: linear-gradient(180deg, rgba(253, 250, 243, .94), rgba(250, 246, 237, .68));
@@ -457,7 +457,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
 .hero-boundary svg { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 /* simultaneous two-eye result */
-.result-dual-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: stretch; }
+.result-dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .result-hero-dual { display: flex; flex-direction: column; padding: 18px 18px 16px; min-width: 0; height: 100%; }
 .result-hero-dual .hero-kicker { font-size: 10.5px; }
 .result-hero-dual .eye-dot { background: #a8d6c0; box-shadow: 0 0 0 3px rgba(255, 255, 255, .16); }
@@ -536,9 +536,17 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
 .no-risk { border: 1px solid #cfe0d1; background: var(--brand-mist); border-radius: 13px; padding: 13px 14px; display: flex; align-items: flex-start; gap: 10px; color: #285942; font-size: 12px; line-height: 1.6; }
 .no-risk svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; margin-top: 1px; }
 .no-risk strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+.risk-dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.risk-column { min-width: 0; display: grid; gap: 8px; }
+.risk-column-head { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); font-size: 12px; font-weight: 650; }
+.risk-column-empty { display: flex; align-items: flex-start; gap: 8px; border: 1px dashed #cfe0d1; background: var(--brand-mist); border-radius: 12px; padding: 11px 12px; color: #285942; font-size: 11.5px; line-height: 1.55; }
+.risk-column-empty svg { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; margin-top: 1px; }
+.risk-column-empty.is-muted { border-color: var(--line); background: var(--surface-soft); color: var(--muted); }
+.risk-global-stack { display: grid; gap: 8px; margin-top: 12px; }
+.risk-global-head { color: var(--ink-soft); font-size: 12px; font-weight: 650; }
 
 /* binocular */
-.bino-strip { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 7px; }
+.bino-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 7px; }
 .bino-card { border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; background: var(--surface-soft); }
 .bino-card > span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
 .bino-card > strong { display: block; margin-top: 4px; font-family: var(--font-num); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -774,7 +782,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
   .hero-side { flex-direction: row; align-items: center; flex-wrap: wrap; padding-top: 0; }
   .hero-number { font-size: 57px; }
   .hero-interval { align-items: flex-start; flex-direction: column; gap: 4px; }
-  .param-grid, .bino-strip { grid-template-columns: 1fr; }
+  .param-grid, .bino-strip, .risk-dual-grid { grid-template-columns: 1fr; }
   .doc-wrap { padding-top: 29px; }
   .doc-grid { grid-template-columns: 1fr; }
   .doc-card { padding: 18px 17px; border-radius: 20px; }
@@ -837,6 +845,9 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
 
 /* 模型与口径隐藏：仅保留工作台与验证用例 */
 .top-tab[data-tab="model"], #tab-model { display: none !important; }
+
+/* 隐藏结果卡中的预测区间与边界提示 */
+.hero-interval, .hero-boundary { display: none !important; }
 </style>
 </head>
 <body>
@@ -884,7 +895,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
         <div class="intro-copy">
           <p class="eyebrow">PEDIATRIC BIOMETRY · REFRACTION SCREENING</p>
           <h1>从生物测量，读懂<br>孩子的屈光状态。</h1>
-          <p class="lede">上传检查报告或手动录入，获得球镜、柱镜、等效球镜估计、95% 预测区间与风险提示。设计适用年龄 <strong>6–18 岁</strong>，结论不能替代散瞳验光。</p>
+          <p class="lede">上传检查报告或手动录入，获得球镜、柱镜、等效球镜估计、95% 预测区间与风险提示。设计适用年龄 <strong>6–18 岁</strong>，结论不能替代精准验光。</p>
         </div>
         <ol class="intro-steps" aria-label="使用步骤">
           <li><span>01</span><div><strong>识别报告</strong><small>本地 OCR 提取双眼重复测量与 K1/K2</small></div></li>
@@ -920,7 +931,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
               <span class="privacy-line"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>图片只在本机解码与识别，不发送至第三方</span>
               <button class="text-btn is-hidden" id="ocrTextBtn" type="button">查看识别原文</button>
             </div>
-            <div class="standalone-note">
+            <div class="standalone-note is-hidden">
               <span class="standalone-pill">离线版</span>OCR 引擎、模型与解析器已全部内嵌在本 HTML 中，手机浏览器可直接离线识别报告图片，无需电脑或网络。首次识别需解压并初始化模型，通常需要数秒。<br>示例报告使用内置预识别结果；请始终核对低置信字段。
             </div>
           </section>
@@ -993,7 +1004,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
             <button class="secondary-btn" id="sampleBtn" type="button">载入示例报告</button>
             <button class="ghost-btn" id="clearBtn" type="button">清空</button>
           </div>
-          <p class="form-foot">仅用于科研、教学与筛查辅助。结果需由专业人员在散瞳验光、眼轴随访和完整眼科检查中确认。</p>
+          <p class="form-foot">仅用于科研、教学与筛查辅助。结果需由专业人员在精准验光、眼轴随访和完整眼科检查中确认。</p>
           <div class="inline-error is-hidden" id="formError" role="alert"></div>
         </div>
 
@@ -1067,7 +1078,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
 
         <section class="doc-card">
           <h2>光学模型与柱镜预测</h2>
-          <p>球镜屈光计算用 K1（平坦子午线）表示，K2 用于提供角膜散光幅度；柱镜采用 Magome 2021 儿童多因素回归；AL/CR 使用平均曲率 K = (K1 + K2) / 2，平均 K 同时作为柱镜模型的输入。晶状体用等效屈光力 L 表示，其等效平面位于晶状体前表面后 0.40 × LT 处。以角膜平面为参考：</p>
+          <p>球镜屈光计算用 K1（平坦子午线）表示，K2 用于提供角膜散光幅度。柱镜按年龄选择模型：6–8 岁使用 Magome 2021 多因素回归；9–18 岁使用 Salvador-Roger 2024 年龄分层 Javal 规则（&lt;20 岁组，推导 7–18 岁）；20 岁及以上使用同一年龄分层规则的对应年龄组。AL/CR 使用平均曲率 K = (K1 + K2) / 2，平均 K 仅作为 6–8 岁 Magome 柱镜模型的输入。晶状体用等效屈光力 L 表示，其等效平面位于晶状体前表面后 0.40 × LT 处。以角膜平面为参考：</p>
           <div class="formula-grid">
             <div><code>d = (CCT + AD) + 0.40·LT</code><small>角膜平面到晶状体等效平面的距离；AD 含 CCT 时不再重复加 CCT</small></div>
             <div><code>b = VT + 0.60·LT</code><small>晶状体等效平面到视网膜的距离；与 AL − d 互为几何校验</small></div>
@@ -1076,11 +1087,13 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
             <div><code>SE<sub>角膜</sub>(K1) = (F<sub>need</sub> − F<sub>eye</sub>) / (1 − (d/n)·L)</code><small>K1 子午线的角膜平面结果</small></div>
             <div><code>SE<sub>框架</sub>(K1) = SE<sub>角膜</sub>(K1) / (1 + 0.012·SE<sub>角膜</sub>(K1))</code><small>12 mm 镜眼距换算；作为球镜</small></div>
             <div><code>C<sub>角膜</sub> = |K2 − K1|</code><small>角膜散光幅度</small></div>
-            <div><code>C<sub>估计</sub> = max(0, −2.877 + 0.911·C<sub>角膜</sub> + 0.077·sex + 0.055·AL − 0.028·age + 0.031·K<sub>均值</sub>)</code><small>Magome 2021 多因素回归；sex：男=1、女=0、未指定=0.5；输出正柱镜度，界面转换为负柱镜</small></div>
-            <div><code>SE = 球镜 + C<sub>估计</sub> / 2</code><small>等效球镜，用于分类与风险提示</small></div>
+            <div><code>C<sub>估计</sub> = max(0, −2.877 + 0.911·C<sub>角膜</sub> + 0.077·sex + 0.055·AL − 0.028·age + 0.031·K<sub>均值</sub>)</code><small>6–8 岁 Magome 2021 多因素回归；sex：男=1、女=0、未指定=0.5；输出框架平面正柱镜度，界面转换为负柱镜</small></div>
+            <div><code>J0<sub>RA</sub> = a·J0<sub>KA</sub> + b　·　J45<sub>RA</sub> = c·J45<sub>KA</sub> + d</code><small>Salvador-Roger 2024 年龄分层 Javal；9–18 岁用 &lt;20 岁组：a=0.79、b=−0.26、c=0.72、d=−0.03（20 岁起按年龄组换系数）</small></div>
+            <div><code>C<sub>Javal</sub> = 2√(J0<sub>RA</sub>² + J45<sub>RA</sub>²)</code><small>未采集轴位时按顺规近似：J0<sub>KA</sub>=C<sub>角膜</sub>/2、J45<sub>KA</sub>=0；输出角膜平面正柱镜度，再换算到框架平面</small></div>
+            <div><code>SE = 球镜 + C<sub>估计</sub> / 2</code><small>C<sub>估计</sub> 按年龄选择模型；等效球镜用于分类与风险提示</small></div>
           </div>
-          <p class="doc-note">符号约定：负值 = 近视性离焦，正值 = 远视性离焦。球镜取较平坦子午线（通常为 K1）。柱镜不再直接用 K2−K1，而是使用 Magome 等 2021 年儿童多因素回归，模型纳入角膜散光、性别、眼轴、年龄和平均角膜屈光力；推导与验证队列年龄约 2–9 岁，10–18 岁为外推，验证相关系数 0.894、残差约 0.5 D。该模型只预测柱镜度数、不输出轴向；当前输入也不含轴位。K 均值用于柱镜模型和 AL/CR；模型仍不含角膜非球面、晶状体梯度折射率、调节与眼内散射。</p>
-          <p class="doc-note">研究依据：儿童角膜散光与眼内散光（含后表面、晶状体等）常呈补偿关系，直接用 K2−K1 往往会高估总散光。矢量 Javal 规则、年龄分层 Javal 规则及中国儿童眼内散光研究均支持这一方向；本工具因此采用多因素回归作为主估计，并在拆解中保留 K1/K2 子午线结果供对照。</p>
+          <p class="doc-note">符号约定：负值 = 近视性离焦，正值 = 远视性离焦。球镜取较平坦子午线（通常为 K1）。柱镜按年龄选择：6–8 岁 Magome 2021 多因素回归（推导 2–9 岁；验证相关系数 0.894、残差约 0.53 D）；9–18 岁 Salvador-Roger 2024 年龄分层 Javal（&lt;20 岁组，推导 7–18 岁；J0/J45 相关系数约 0.78/0.70，残差约 0.5 D；未采集轴位，按顺规 WTR 近似；输出角膜平面柱镜后换算到框架平面）；20 岁及以上使用同一年龄分层规则对应年龄组。当前输入不含轴位，Javal 只给柱镜度数、不给轴向。K 均值用于 AL/CR 和 6–8 岁 Magome 模型；模型仍不含角膜非球面、晶状体梯度折射率、调节与眼内散射。</p>
+          <p class="doc-note">研究依据：儿童角膜散光与眼内散光（含后表面、晶状体等）常呈补偿关系，直接用 K2−K1 往往会高估总散光。由于未检索到同时覆盖 6–18 岁、且可直接使用本工具单次生物测量输入的统一多因素柱镜回归，本工具按年龄分段采用已发表模型：6–8 岁用 Magome 2021，9–18 岁用 Salvador-Roger 2024 年龄分层 Javal；并在拆解中保留 K1/K2 子午线结果供对照。</p>
           <h3>参数方向与量级</h3>
           <div class="table-wrap">
             <table class="spec-table compact">
@@ -1113,7 +1126,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
             <h2>预测区间与风险提示</h2>
             <p>基础残差标准差设为 <strong>1.10 D</strong>，95% 区间为 ±1.96σ。缺失 AD/LT/K、重复波动、离群、性别未知、超龄等以平方和方式追加惩罚；这是透明的工程假设，不是经验证的临床预测区间。</p>
             <p>风险阈值：等效球镜 ≤ −0.50 D（近视）、≤ −6.00 D（高度近视）；AL/CR ≥ 3.00 / 3.10；AL ≥ 25 / 26 mm；角膜散光 ≥ 1.50 D；双眼估计等效球镜差 ≥ 1.00 D。区间跨越阈值也会提示，分类仅基于点估计。</p>
-            <p class="doc-note">柱镜为多因素模型估计；风险阈值中的“角膜散光”仍按 K2−K1 计算，不用估计柱镜替代。柱镜模型的推导年龄为 2–9 岁，10–18 岁为外推；模型残差约 0.5 D，个体差异较大。</p>
+            <p class="doc-note">柱镜为年龄分层模型估计；风险阈值中的“角膜散光”仍按 K2−K1 计算，不用估计柱镜替代。6–8 岁使用 Magome 2021，9–18 岁使用 Salvador-Roger 2024 &lt;20 岁组 Javal；Javal 残差约 0.5 D，个体差异较大。</p>
             <p class="doc-note">不适用：屈光介质混浊、角膜扩张/圆锥角膜、角膜屈光术后、白内障/人工晶状体、玻璃体视网膜手术、硅油眼、眼球萎缩、严重配合不良或图片无法核对的报告。以上情况请直接转专科检查。</p>
           </section>
         </div>
@@ -1123,7 +1136,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 0 28px 72px; }
           <ul class="doc-list">
             <li>示意眼是简化双薄透镜模型：0.40 × LT 的等效平面、固定折射率 1.336、固定 12 mm 镜眼距；不是个体化射线追踪。</li>
             <li>晶状体先验表参考已发表的儿童横断面数据并外推至 18 岁，未在本项目中用中国儿童屈光队列重新校准；不同种族、地域和环境差异会带系统偏差。</li>
-            <li>预测精度受未测量的晶状体真实屈光力、调节状态、角膜非球面性与测量设备差异限制；区间基础假设 1.10 D，真实误差可能更大。柱镜使用 Magome 2021 多因素回归，推导年龄 2–9 岁，10–18 岁为外推；模型只给柱镜度数、不含轴向，回归残差约 0.5 D，个体差异较大，不能作为配镜柱镜处方依据。</li>
+            <li>预测精度受未测量的晶状体真实屈光力、调节状态、角膜非球面性与测量设备差异限制；区间基础假设 1.10 D，真实误差可能更大。柱镜按年龄选择模型：6–8 岁 Magome 2021 多因素回归，9–18 岁 Salvador-Roger 2024 年龄分层 Javal（&lt;20 岁组，推导 7–18 岁；按顺规 WTR 近似），20 岁及以上使用对应年龄组；模型只给柱镜度数、不含轴向，回归残差约 0.5 D，个体差异较大，不能作为配镜柱镜处方依据。</li>
             <li>AL/CR、年龄相关眼轴界值等风险提示不构成诊断；没有同龄同性别百分位数据库时，不应作群体筛查截断值使用。</li>
             <li>OCR 是针对本报告模板的空间解析器，不保证适配其他厂商版式；低置信字段必须人工核对。</li>
           </ul>
@@ -1235,6 +1248,22 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       age_years: -0.028,
       mean_keratometry_d: 0.031
     }
+  };
+  const JAVAL_MODEL = {
+    id: "javal-2024",
+    source: "Salvador-Roger R, Albarrán-Diego C, Garzón N, García-Montero M, Muñoz G, Micó V, Esteve-Taboada JJ. Graefes Arch Clin Exp Ophthalmol. 2024;262(1):249-260.",
+    residual_rmse_d: 0.50,
+    axis_assumption: "WTR",
+    age_bands: [
+      { key: "<20", min: 0, max: 20, derivation_age_years: [7, 18], j0_slope: 0.79, j0_intercept: -0.26, j45_slope: 0.72, j45_intercept: -0.03 },
+      { key: "20–29", min: 20, max: 30, derivation_age_years: [20, 29], j0_slope: 0.84, j0_intercept: -0.20, j45_slope: 0.86, j45_intercept: 0.01 },
+      { key: "30–39", min: 30, max: 40, derivation_age_years: [30, 39], j0_slope: 1.00, j0_intercept: -0.23, j45_slope: 0.84, j45_intercept: 0.01 },
+      { key: "40–49", min: 40, max: 50, derivation_age_years: [40, 49], j0_slope: 0.62, j0_intercept: -0.07, j45_slope: 0.84, j45_intercept: 0.06 },
+      { key: "50–59", min: 50, max: 60, derivation_age_years: [50, 59], j0_slope: 0.79, j0_intercept: -0.18, j45_slope: 0.82, j45_intercept: 0.02 },
+      { key: "60–69", min: 60, max: 70, derivation_age_years: [60, 69], j0_slope: 0.77, j0_intercept: -0.19, j45_slope: 0.67, j45_intercept: 0.02 },
+      { key: "70–79", min: 70, max: 80, derivation_age_years: [70, 79], j0_slope: 0.74, j0_intercept: -0.19, j45_slope: 0.66, j45_intercept: 0.05 },
+      { key: ">79", min: 80, max: 121, derivation_age_years: [80, 120], j0_slope: 0.52, j0_intercept: -0.20, j45_slope: 0.67, j45_intercept: 0.04 }
+    ]
   };
 
   const LENS_POWER_AGE_TABLE = [
@@ -1415,21 +1444,74 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
   function sexIndicator(sex) {
     return sex === "male" ? 1.0 : (sex === "female" ? 0.0 : 0.5);
   }
-  function predictRefractiveCylinderMagnitude(age, sex, alMm, kMeanD, cornealAstigmatismD) {
-    const c = CYLINDER_MODEL.coefficients;
-    const raw = c.intercept
-      + c.corneal_astigmatism_d * cornealAstigmatismD
-      + c.male * sexIndicator(sex)
-      + c.axial_length_mm * alMm
-      + c.age_years * age
-      + c.mean_keratometry_d * kMeanD;
+  function cylinderModelForAge(age) {
+    if (age < 9) {
+      return {
+        id: CYLINDER_MODEL.id,
+        label: "Magome 2021 多因素",
+        plane: "spectacle",
+        age_band: null,
+        derivation_age_years: CYLINDER_MODEL.derivation_age_years.slice(),
+        extrapolated: age < CYLINDER_MODEL.derivation_age_years[0] || age > CYLINDER_MODEL.derivation_age_years[1],
+        residual_rmse_d: CYLINDER_MODEL.residual_rmse_d,
+        band: null
+      };
+    }
+    const band = JAVAL_MODEL.age_bands.find((candidate) => age >= candidate.min && age < candidate.max) || JAVAL_MODEL.age_bands[JAVAL_MODEL.age_bands.length - 1];
     return {
-      raw,
-      magnitude: Math.max(0, raw),
-      clamped: raw < 0
+      id: JAVAL_MODEL.id,
+      label: "Salvador-Roger 2024 年龄分层 Javal",
+      plane: "corneal",
+      age_band: band.key,
+      derivation_age_years: band.derivation_age_years.slice(),
+      extrapolated: age < band.derivation_age_years[0] || age > band.derivation_age_years[1],
+      residual_rmse_d: JAVAL_MODEL.residual_rmse_d,
+      band
     };
   }
-  function refractiveStateFromOptics(k1D, k2D, opticsK1, opticsK2, cylinderMagnitudeD) {
+  function predictRefractiveCylinder(age, sex, alMm, kMeanD, cornealAstigmatismD) {
+    const model = cylinderModelForAge(age);
+    if (model.id === CYLINDER_MODEL.id) {
+      const c = CYLINDER_MODEL.coefficients;
+      const raw = c.intercept
+        + c.corneal_astigmatism_d * cornealAstigmatismD
+        + c.male * sexIndicator(sex)
+        + c.axial_length_mm * alMm
+        + c.age_years * age
+        + c.mean_keratometry_d * kMeanD;
+      return {
+        model: model.id,
+        label: model.label,
+        plane: model.plane,
+        age_band: model.age_band,
+        age_range: model.derivation_age_years,
+        extrapolated: model.extrapolated,
+        residual_rmse_d: model.residual_rmse_d,
+        raw,
+        magnitude: Math.max(0, raw),
+        clamped: raw < 0
+      };
+    }
+    const band = model.band;
+    const j0KA = cornealAstigmatismD / 2.0;
+    const j45KA = 0.0;
+    const j0RA = band.j0_slope * j0KA + band.j0_intercept;
+    const j45RA = band.j45_slope * j45KA + band.j45_intercept;
+    const magnitude = 2.0 * Math.sqrt(j0RA * j0RA + j45RA * j45RA);
+    return {
+      model: model.id,
+      label: model.label,
+      plane: model.plane,
+      age_band: model.age_band,
+      age_range: model.derivation_age_years,
+      extrapolated: model.extrapolated,
+      residual_rmse_d: model.residual_rmse_d,
+      raw: magnitude,
+      magnitude,
+      clamped: false
+    };
+  }
+  function refractiveStateFromOptics(k1D, k2D, opticsK1, opticsK2, cylinderMagnitudeD, cylinderPlane) {
     const k1IsFlat = k1D <= k2D;
     const sphereOptics = k1IsFlat ? opticsK1 : opticsK2;
     const cylinderOptics = k1IsFlat ? opticsK2 : opticsK1;
@@ -1437,11 +1519,21 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
     const sphereSpectacle = sphereOptics.se_spectacle_d;
     const rawCylinderCorneal = cylinderOptics.se_corneal_d - sphereCorneal;
     const rawCylinderSpectacle = cylinderOptics.se_spectacle_d - sphereSpectacle;
-    const cylinderSpectacle = -Math.abs(cylinderMagnitudeD);
-    const sphereCornealFromSpectacle = sphereSpectacle / (1.0 - VERTEX_DISTANCE_M * sphereSpectacle);
-    const otherMeridianSpectacle = sphereSpectacle + cylinderSpectacle;
-    const otherMeridianCorneal = otherMeridianSpectacle / (1.0 - VERTEX_DISTANCE_M * otherMeridianSpectacle);
-    const cylinderCorneal = otherMeridianCorneal - sphereCornealFromSpectacle;
+    let cylinderCorneal;
+    let cylinderSpectacle;
+    if (cylinderPlane === "corneal") {
+      cylinderCorneal = -Math.abs(cylinderMagnitudeD);
+      const otherMeridianCorneal = sphereCorneal + cylinderCorneal;
+      const otherMeridianSpectacle = otherMeridianCorneal / (1.0 + VERTEX_DISTANCE_M * otherMeridianCorneal);
+      const sphereSpectacleFromCorneal = sphereCorneal / (1.0 + VERTEX_DISTANCE_M * sphereCorneal);
+      cylinderSpectacle = otherMeridianSpectacle - sphereSpectacleFromCorneal;
+    } else {
+      cylinderSpectacle = -Math.abs(cylinderMagnitudeD);
+      const sphereCornealFromSpectacle = sphereSpectacle / (1.0 - VERTEX_DISTANCE_M * sphereSpectacle);
+      const otherMeridianSpectacle = sphereSpectacle + cylinderSpectacle;
+      const otherMeridianCorneal = otherMeridianSpectacle / (1.0 - VERTEX_DISTANCE_M * otherMeridianSpectacle);
+      cylinderCorneal = otherMeridianCorneal - sphereCornealFromSpectacle;
+    }
     return {
       sphere_meridian: k1IsFlat ? "K1" : "K2",
       sphere_corneal_d: sphereCorneal,
@@ -1459,14 +1551,14 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
     const opticsK2 = opticalPower(age, sex, k1D, k2D, alMm, cctUm, adMm, ltMm, vtMm, adDefinition, lengthMode, k2D);
     const kMeanD = (k1D + k2D) / 2.0;
     const cornealAstigmatismD = Math.abs(k2D - k1D);
-    const cylinderPrediction = predictRefractiveCylinderMagnitude(age, sex, alMm, kMeanD, cornealAstigmatismD);
+    const cylinderPrediction = predictRefractiveCylinder(age, sex, alMm, kMeanD, cornealAstigmatismD);
     return {
       opticsK1,
       opticsK2,
       cylinder_prediction: cylinderPrediction,
       corneal_astigmatism_d: cornealAstigmatismD,
       k_mean_d: kMeanD,
-      ...refractiveStateFromOptics(k1D, k2D, opticsK1, opticsK2, cylinderPrediction.magnitude)
+      ...refractiveStateFromOptics(k1D, k2D, opticsK1, opticsK2, cylinderPrediction.magnitude, cylinderPrediction.plane)
     };
   }
   function categoryOf(seSpectacle) {
@@ -1664,12 +1756,12 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       err("K_MISSING", "缺少角膜曲率 K1/K2，无法估计屈光度。", "k1");
     } else if (k1D === null) {
       k1D = k2D; kSingle = true;
-      warn("K1_MISSING", "K1 缺失，已用 K2 代替；角膜散光按 0 处理，柱镜由多因素模型估计；区间已加宽。", "warning", "k1");
+      warn("K1_MISSING", "K1 缺失，已用 K2 代替；角膜散光按 0 处理，柱镜由年龄分层模型估计；区间已加宽。", "warning", "k1");
     } else if (k2D === null) {
       k2D = k1D; kSingle = true;
-      warn("K2_MISSING", "K2 缺失，已用 K1 代替；角膜散光按 0 处理，柱镜由多因素模型估计；区间已加宽。", "warning", "k2");
+      warn("K2_MISSING", "K2 缺失，已用 K1 代替；角膜散光按 0 处理，柱镜由年龄分层模型估计；区间已加宽。", "warning", "k2");
     } else if (k1D > k2D) {
-      warn("K_ORDER_REVERSED", "录入的 K1 大于 K2；球镜取较平坦子午线，柱镜由多因素模型估计，建议核对平坦/陡峭标记。", "info", "k1");
+      warn("K_ORDER_REVERSED", "录入的 K1 大于 K2；球镜取较平坦子午线，柱镜由年龄分层模型估计，建议核对平坦/陡峭标记。", "info", "k1");
     }
 
     // AD definition.
@@ -1855,7 +1947,7 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
     if (refraction.cylinder_prediction.clamped) {
       warn(
         "CYLINDER_PREDICTION_FLOORED",
-        `柱镜多因素回归原始预测为 ${refraction.cylinder_prediction.raw.toFixed(2)} D（小于 0），已按 0 D 处理；提示眼内散光补偿较强或模型外推，请结合验光判断。`,
+        `柱镜模型原始预测为 ${refraction.cylinder_prediction.raw.toFixed(2)} D（小于 0），已按 0 D 处理；提示眼内散光补偿较强或模型外推，请结合验光判断。`,
         "caution", null, "柱镜预测取下限"
       );
     }
@@ -1934,16 +2026,16 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       riskItems.push({ code, message, severity, title, action, eye: eyeKey });
     };
     if (!exploratory) {
-      if (category === "high_myopia") addRisk("HIGH_MYOPIA", `估计等效球镜 ${signed(seS)} D，处于高度近视范围（≤−6.00 D）。`, "high", "高度近视范围", "建议尽快专业散瞳验光，并评估眼底及并发症风险。");
-      else if (category === "myopia") addRisk("MYOPIA", `估计等效球镜 ${signed(seS)} D，处于近视范围（≤−0.50 D）。`, "medium", "近视范围", "建议规范散瞳验光，建立屈光档案并按医嘱随访。");
-      else if (category === "pre_myopia" && classification.interval_crosses_myopia_threshold) addRisk("PRE_MYOPIA_BOUNDARY", `点估计 ${signed(seS)} D 位于近视前期/正视范围，但 95% 区间下界低于 −0.50 D。`, "medium", "区间进入近视范围", "建议缩短随访间隔，必要时散瞳验光确认。");
-      if (category === "moderate_hyperopia") addRisk("MODERATE_HYPEROPIA", `估计等效球镜 ${signed(seS)} D，处于中度远视范围。`, "medium", "中度远视", "建议散瞳验光并评估视力、双眼视及弱视风险。");
+      if (category === "high_myopia") addRisk("HIGH_MYOPIA", `估计等效球镜 ${signed(seS)} D，处于高度近视范围（≤−6.00 D）。`, "high", "高度近视范围", "建议尽快专业精准验光，并评估眼底及并发症风险。");
+      else if (category === "myopia") addRisk("MYOPIA", `估计等效球镜 ${signed(seS)} D，处于近视范围（≤−0.50 D）。`, "medium", "近视范围", "建议规范精准验光，建立屈光档案并按医嘱随访。");
+      else if (category === "pre_myopia" && classification.interval_crosses_myopia_threshold) addRisk("PRE_MYOPIA_BOUNDARY", `点估计 ${signed(seS)} D 位于近视前期/正视范围，但 95% 区间下界低于 −0.50 D。`, "medium", "区间进入近视范围", "建议缩短随访间隔，必要时精准验光确认。");
+      if (category === "moderate_hyperopia") addRisk("MODERATE_HYPEROPIA", `估计等效球镜 ${signed(seS)} D，处于中度远视范围。`, "medium", "中度远视", "建议精准验光并评估视力、双眼视及弱视风险。");
       if (category === "high_hyperopia") addRisk("HIGH_HYPEROPIA", `估计等效球镜 ${signed(seS)} D，处于高度远视范围。`, "high", "高度远视", "建议尽快眼科评估，排除弱视、斜视及调节性内斜视风险。");
-      if (classification.interval_crosses_high_myopia_threshold && category !== "high_myopia") addRisk("CI_HIGH_MYOPIA_BOUNDARY", `预测区间跨越 −6.00 D 高度近视阈值（区间 ${signed(ciS[0])} 至 ${signed(ciS[1])} D）。`, "medium", "区间可能达到高度近视", "请以散瞳验光结果为准，不要仅据此区间作诊断。");
-      if (optics.al_cr_ratio >= 3.10) addRisk("AL_CR_HIGH", `AL/CR = ${optics.al_cr_ratio.toFixed(2)}，明显高于常见参考界值 3.00。`, "high", "轴率比明显偏大", "提示眼轴相对角膜偏长，建议结合散瞳验光和眼轴随访评估近视风险。");
+      if (classification.interval_crosses_high_myopia_threshold && category !== "high_myopia") addRisk("CI_HIGH_MYOPIA_BOUNDARY", `预测区间跨越 −6.00 D 高度近视阈值（区间 ${signed(ciS[0])} 至 ${signed(ciS[1])} D）。`, "medium", "区间可能达到高度近视", "请以精准验光结果为准，不要仅据此区间作诊断。");
+      if (optics.al_cr_ratio >= 3.10) addRisk("AL_CR_HIGH", `AL/CR = ${optics.al_cr_ratio.toFixed(2)}，明显高于常见参考界值 3.00。`, "high", "轴率比明显偏大", "提示眼轴相对角膜偏长，建议结合精准验光和眼轴随访评估近视风险。");
       else if (optics.al_cr_ratio >= 3.00) addRisk("AL_CR_ELEVATED", `AL/CR = ${optics.al_cr_ratio.toFixed(2)}，达到 3.00 参考界值。`, "medium", "轴率比偏大", "提示眼轴相对角膜偏长，建议随访眼轴与屈光变化。");
       if (chosen.al_mm >= 26.0) addRisk("AL_GE_26", `眼轴 ${chosen.al_mm.toFixed(2)} mm ≥ 26.0 mm。`, "high", "眼轴较长", "长眼轴与高度近视及眼底风险相关，建议专业评估与定期随访。");
-      else if (chosen.al_mm >= 25.0) addRisk("AL_GE_25", `眼轴 ${chosen.al_mm.toFixed(2)} mm ≥ 25.0 mm。`, "medium", "眼轴偏长", "建议结合年龄、角膜曲率与散瞳验光持续随访。");
+      else if (chosen.al_mm >= 25.0) addRisk("AL_GE_25", `眼轴 ${chosen.al_mm.toFixed(2)} mm ≥ 25.0 mm。`, "medium", "眼轴偏长", "建议结合年龄、角膜曲率与精准验光持续随访。");
       if (optics.corneal_astigmatism_d >= 1.50) addRisk("CORNEAL_ASTIGMATISM", `角膜散光（K2−K1）= ${optics.corneal_astigmatism_d.toFixed(2)} D ≥ 1.50 D；模型估计柱镜 ${refraction.cylinder_spectacle_d.toFixed(2)} D（含眼内散光补偿）。`, "medium", "角膜散光偏大", "柱镜已按多因素回归估算；仍建议验光确认并评估矫正视力。");
     }
 
@@ -1997,9 +2089,14 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
         cylinder_spectacle_rounded_0_25_d: roundToStep(refraction.cylinder_spectacle_d),
         raw_cylinder_corneal_d: r(refraction.raw_cylinder_corneal_d, 2),
         raw_cylinder_spectacle_d: r(refraction.raw_cylinder_spectacle_d, 2),
-        cylinder_model: CYLINDER_MODEL.id,
-        cylinder_model_age_range_years: CYLINDER_MODEL.derivation_age_years.slice(),
-        cylinder_model_residual_rmse_d: CYLINDER_MODEL.residual_rmse_d,
+        cylinder_model: refraction.cylinder_prediction.model,
+        cylinder_model_label: refraction.cylinder_prediction.label,
+        cylinder_model_age_band: refraction.cylinder_prediction.age_band,
+        cylinder_model_age_range_years: refraction.cylinder_prediction.age_range.slice(),
+        cylinder_model_residual_rmse_d: refraction.cylinder_prediction.residual_rmse_d,
+        cylinder_model_extrapolated: refraction.cylinder_prediction.extrapolated,
+        cylinder_prediction_plane: refraction.cylinder_prediction.plane,
+        cylinder_axis_assumption: refraction.cylinder_prediction.plane === "corneal" ? JAVAL_MODEL.axis_assumption : null,
         cylinder_prediction_raw_d: r(refraction.cylinder_prediction.raw, 2),
         cylinder_prediction_clamped: refraction.cylinder_prediction.clamped,
         k1_meridian_corneal_d: r(optics.se_corneal_d, 2),
@@ -2048,12 +2145,15 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
     }
     const allowOut = Boolean(p.allow_out_of_range);
     let exploratory = false;
-    if (ageStatus !== "invalid" && (age < CYLINDER_MODEL.derivation_age_years[0] || age > CYLINDER_MODEL.derivation_age_years[1])) {
-      addUnique(globalWarnings, item(
-        "CYLINDER_AGE_EXTRAPOLATION",
-        `柱镜多因素模型推导年龄为 ${CYLINDER_MODEL.derivation_age_years[0]}–${CYLINDER_MODEL.derivation_age_years[1]} 岁；当前年龄 ${age.toFixed(2)} 岁，柱镜结果属于外推，请以验光为准。`,
-        "info", { title: "柱镜模型年龄外推" }
-      ));
+    if (ageStatus !== "invalid") {
+      const cylinderModel = cylinderModelForAge(age);
+      if (cylinderModel.extrapolated) {
+        addUnique(globalWarnings, item(
+          "CYLINDER_AGE_EXTRAPOLATION",
+          `柱镜模型（${cylinderModel.label}）推导年龄为 ${cylinderModel.derivation_age_years[0]}–${cylinderModel.derivation_age_years[1]} 岁；当前年龄 ${age.toFixed(2)} 岁，柱镜结果属于外推，请以验光为准。`,
+          "info", { title: "柱镜模型年龄外推" }
+        ));
+      }
     }
     if (ageStatus === "below_range" || ageStatus === "above_range") {
       if (!allowOut) {
@@ -2097,9 +2197,21 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
         lens_power_age_table: LENS_POWER_AGE_TABLE.map(([a, l]) => ({ age_years: a, lens_power_d: l })),
         female_lens_shift_d: FEMALE_LENS_SHIFT_D, lens_plane_fraction: LENS_PLANE_FRACTION, n_aqueous_vitreous: N_AQUEOUS,
         cylinder_model: {
-          id: CYLINDER_MODEL.id, source: CYLINDER_MODEL.source,
-          derivation_age_years: CYLINDER_MODEL.derivation_age_years.slice(),
-          residual_rmse_d: CYLINDER_MODEL.residual_rmse_d
+          strategy: "6–8 岁：Magome 2021 多因素回归；9–19 岁：Salvador-Roger 2024 <20 岁组 Javal；20 岁以上：同一年龄分层 Javal 年龄组",
+          axis_assumption: "未采集角膜散光轴位；Javal 规则按顺规（WTR）近似",
+          magome: {
+            id: CYLINDER_MODEL.id, source: CYLINDER_MODEL.source,
+            derivation_age_years: CYLINDER_MODEL.derivation_age_years.slice(),
+            residual_rmse_d: CYLINDER_MODEL.residual_rmse_d
+          },
+          javal: {
+            id: JAVAL_MODEL.id, source: JAVAL_MODEL.source,
+            residual_rmse_d: JAVAL_MODEL.residual_rmse_d,
+            age_bands: JAVAL_MODEL.age_bands.map((band) => ({
+              age_band: band.key,
+              derivation_age_years: band.derivation_age_years.slice()
+            }))
+          }
         }
       },
       patient: { age_years: age === null ? null : r(age, 2), age_status: ageStatus, sex },
@@ -2110,10 +2222,10 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       meta: {
         not_for_diagnosis: true, not_for_prescription: true,
         intended_population: "6–18 岁儿童青少年，屈光介质透明、无眼部手术或器质性眼病",
-        ocular_model: "简化双薄透镜示意眼：K1 子午线用于球镜；柱镜采用 Magome 2021 多因素回归（角膜散光、性别、AL、年龄、平均 K）+ 年龄/性别晶状体先验；ELP=0.40×LT；AL 分段恒等式校验",
-        corneal_power_mode: "球镜取 K1 子午线；柱镜 = Magome 2021 多因素回归估计的负柱镜；AL/CR 使用 K=(K1+K2)/2",
+        ocular_model: "简化双薄透镜示意眼：K1 子午线用于球镜；柱镜按年龄选用 Magome 2021 多因素回归（6–8 岁）或 Salvador-Roger 2024 年龄分层 Javal（9–18 岁）+ 年龄/性别晶状体先验；ELP=0.40×LT；AL 分段恒等式校验",
+        corneal_power_mode: "球镜取 K1 子午线；柱镜按年龄选用 Magome 2021 或 Salvador-Roger 2024 年龄分层 Javal，输出负柱镜；AL/CR 使用 K=(K1+K2)/2",
         interval_note: "95% 区间由假设残差 SD 与缺失/外推惩罚合成，并非经外部验证的临床预测区间。",
-        disclaimer: "仅用于科研、教学和筛查辅助，不能替代散瞳验光、专科检查或诊断。"
+        disclaimer: "仅用于科研、教学和筛查辅助，不能替代精准验光、专科检查或诊断。"
       },
       status: "blocked"
     };
@@ -2151,8 +2263,8 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       const alDiff = Math.abs(od.resolved.al_mm.value - os.resolved.al_mm.value);
       const binocularItems = [];
       if (!exploratory) {
-        if (diff >= 1.0) binocularItems.push(item("ANISOMETROPIA", `双眼估计等效球镜相差 ${diff.toFixed(2)} D（≥1.00 D）。`, "high", { title: "双眼屈光差异较大", action: "建议散瞳验光确认双眼度数差异，并评估弱视/双眼视风险。" }));
-        else if (diff >= 0.50) binocularItems.push(item("ANISOMETROPIA_BORDERLINE", `双眼估计等效球镜相差 ${diff.toFixed(2)} D。`, "medium", { title: "双眼屈光存在差异", action: "建议散瞳验光复核，关注双眼视功能。" }));
+        if (diff >= 1.0) binocularItems.push(item("ANISOMETROPIA", `双眼估计等效球镜相差 ${diff.toFixed(2)} D（≥1.00 D）。`, "high", { title: "双眼屈光差异较大", action: "建议精准验光确认双眼度数差异，并评估弱视/双眼视风险。" }));
+        else if (diff >= 0.50) binocularItems.push(item("ANISOMETROPIA_BORDERLINE", `双眼估计等效球镜相差 ${diff.toFixed(2)} D。`, "medium", { title: "双眼屈光存在差异", action: "建议精准验光复核，关注双眼视功能。" }));
         if (alDiff >= 0.30) binocularItems.push(item("AL_ASYMMETRY", `双眼眼轴相差 ${alDiff.toFixed(2)} mm（≥0.30 mm）。`, "medium", { title: "双眼眼轴不对称", action: "建议随访双眼眼轴，结合验光排除单眼性近视进展。" }));
       }
       base.binocular = {
@@ -3293,7 +3405,7 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
                    <button type="button" class="secondary-btn" data-action="empty-upload">${icon("upload")}上传报告图片</button>`)}
           </div>
         </div>
-        <div class="empty-foot">模型只适用于 6–18 岁儿童青少年；结果不是散瞳验光结论，也不构成配镜处方。</div>
+        <div class="empty-foot">模型只适用于 6–18 岁儿童青少年；结果不是精准验光结论，也不构成配镜处方。</div>
       </div>
     </div>`;
   }
@@ -3394,7 +3506,7 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
   function boundaryLine(eye) {
     const crossings = (eye.classification && eye.classification.crosses_thresholds) || [];
     if (!crossings.length) return "";
-    return `<div class="hero-boundary">${icon("alert")}<span>等效球镜 95% 区间跨越 ${escapeHtml(crossings.map((item) => item.label).join("、"))}；分类仅基于点估计，需以散瞳验光确认。</span></div>`;
+    return `<div class="hero-boundary">${icon("alert")}<span>等效球镜 95% 区间跨越 ${escapeHtml(crossings.map((item) => item.label).join("、"))}；分类仅基于点估计，需以精准验光确认。</span></div>`;
   }
 
   function rangeBlockHtml(eye, side) {
@@ -3433,10 +3545,10 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
     </div>`;
   }
 
-  function riskItemHtml(item) {
+  function riskItemHtml(item, showEye = true) {
     const severity = ["high", "medium", "low"].includes(item.severity) ? item.severity : "low";
     const iconName = severity === "low" ? "check" : "alert";
-    const eyeLabel = item.eye ? `<span class="risk-eye">${item.eye}</span>` : "";
+    const eyeLabel = showEye && item.eye ? `<span class="risk-eye">${item.eye}</span>` : "";
     return `<article class="risk-item ${severity}">
       <span class="risk-icon">${icon(iconName)}</span>
       <div>
@@ -3455,11 +3567,45 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       </div>`;
     }
     const items = (result.risk && Array.isArray(result.risk.items)) ? result.risk.items : [];
+    if (!items.length) {
+      return `<div class="section-block">
+        <div class="section-title-row"><h3>风险提示</h3><span>${escapeHtml(result.risk ? result.risk.label : "未评估")}</span></div>
+        <div class="no-risk">${icon("check")}<div><strong>未触发模型风险阈值</strong>这不等于“正常”。预测区间、未测量的晶状体屈光力以及年龄相关变化仍需专业随访判断。</div></div>
+      </div>`;
+    }
+    const eyeItems = { OD: [], OS: [] };
+    const globalItems = [];
+    for (const item of items) {
+      if (item.eye === "OD" || item.eye === "OS") eyeItems[item.eye].push(item);
+      else globalItems.push(item);
+    }
+    const eyeAvailable = (side) => Boolean(result.eyes && result.eyes[side] && result.eyes[side].status === "ok");
+    const columnHtml = (side) => {
+      const label = side === "OD" ? "右眼 OD" : "左眼 OS";
+      const sideItems = eyeItems[side];
+      let content;
+      if (sideItems.length) {
+        content = `<div class="risk-stack">${sideItems.map((item) => riskItemHtml(item, false)).join("")}</div>`;
+      } else if (eyeAvailable(side)) {
+        content = `<div class="risk-column-empty">${icon("check")}<span>该眼未触发模型风险阈值。</span></div>`;
+      } else {
+        content = `<div class="risk-column-empty is-muted">${icon("info")}<span>该眼未完成估计，未进行风险分层。</span></div>`;
+      }
+      return `<div class="risk-column">
+        <div class="risk-column-head"><span class="eye-dot${side === "OS" ? " left" : ""}"></span>${label}</div>
+        ${content}
+      </div>`;
+    };
+    const globalHtml = globalItems.length
+      ? `<div class="risk-global-stack">
+          <div class="risk-global-head">双眼 / 全局</div>
+          <div class="risk-stack">${globalItems.map((item) => riskItemHtml(item)).join("")}</div>
+        </div>`
+      : "";
     return `<div class="section-block">
       <div class="section-title-row"><h3>风险提示</h3><span>${escapeHtml(result.risk ? result.risk.label : "未评估")}</span></div>
-      ${items.length
-        ? `<div class="risk-stack">${items.map(riskItemHtml).join("")}</div>`
-        : `<div class="no-risk">${icon("check")}<div><strong>未触发模型风险阈值</strong>这不等于“正常”。预测区间、未测量的晶状体屈光力以及年龄相关变化仍需专业随访判断。</div></div>`}
+      <div class="risk-dual-grid">${columnHtml("OD")}${columnHtml("OS")}</div>
+      ${globalHtml}
     </div>`;
   }
 
@@ -3497,7 +3643,7 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       }
     }
     for (const warning of (result.global_warnings || [])) {
-      if (["AGE_OUT_OF_RANGE", "AGE_OUT_OF_RANGE_EXPLORATORY"].includes(warning.code)) continue;
+      if (["AGE_OUT_OF_RANGE", "AGE_OUT_OF_RANGE_EXPLORATORY", "CYLINDER_AGE_EXTRAPOLATION"].includes(warning.code)) continue;
       warnings.push(warning);
     }
     const seen = new Set();
@@ -3534,16 +3680,18 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
   function calculationDetailsHtml(eye, side) {
     const m = eye.model;
     const label = side === "OD" ? "右眼 OD" : "左眼 OS";
+    const cylinderPlaneLabel = m.cylinder_prediction_plane === "corneal" ? "角膜平面" : "框架平面";
     const params = [
       paramRow("K1 / K2", `${fmtNumber(m.k1_d, 2)} / ${fmtNumber(m.k2_d, 2)} D`),
-      paramRow("K 均值（柱镜模型 / AL/CR）", `${fmtNumber(m.k_mean_d, 2)} D`),
+      paramRow("K 均值（AL/CR；Magome 柱镜）", `${fmtNumber(m.k_mean_d, 2)} D`),
       paramRow("角膜散光（K2−K1）", `${fmtNumber(m.corneal_astigmatism_d, 2)} D`),
       paramRow("K1 / K2 子午线结果（对照）", `${fmtNumber(m.k1_meridian_spectacle_d, 2, true)} / ${fmtNumber(m.k2_meridian_spectacle_d, 2, true)} D`),
       paramRow("旧法柱镜（K2−K1 子午线，仅对照）", `${fmtNumber(m.raw_cylinder_spectacle_d, 2, true)} D`),
       paramRow("球镜 / 柱镜（框架）", `${fmtNumber(m.sphere_spectacle_d, 2, true)} / ${fmtNumber(m.cylinder_spectacle_d, 2, true)} D`),
       paramRow("等效球镜（框架）", `${fmtNumber(m.se_spectacle_d, 2, true)} D`),
-      paramRow("柱镜模型", `Magome 2021（${fmtNumber(m.cylinder_model_age_range_years && m.cylinder_model_age_range_years[0], 0)}–${fmtNumber(m.cylinder_model_age_range_years && m.cylinder_model_age_range_years[1], 0)} 岁推导）`),
-      paramRow("柱镜模型原始预测", `${fmtNumber(m.cylinder_prediction_raw_d, 2)} D（正柱镜度，界面取负）`),
+      paramRow("柱镜模型", `${escapeHtml(m.cylinder_model_label || m.cylinder_model || "—")}${m.cylinder_model_age_band ? `，${escapeHtml(m.cylinder_model_age_band)} 岁组` : ""}（${fmtNumber(m.cylinder_model_age_range_years && m.cylinder_model_age_range_years[0], 0)}–${fmtNumber(m.cylinder_model_age_range_years && m.cylinder_model_age_range_years[1], 0)} 岁推导）`),
+      paramRow("柱镜轴位假设", m.cylinder_axis_assumption ? "顺规（WTR）" : "不适用（多因素模型直接预测）"),
+      paramRow("柱镜模型原始预测", `${fmtNumber(m.cylinder_prediction_raw_d, 2)} D（正柱镜度，${cylinderPlaneLabel}；界面取负）`),
       paramRow("柱镜模型残差 RMSR", `${fmtNumber(m.cylinder_model_residual_rmse_d, 2)} D`),
       paramRow("晶状体等效屈光力", `${fmtNumber(m.lens_power_d, 2)} D`),
       paramRow("等效晶状体平面", `${fmtNumber(m.corneal_to_lens_mm, 3)} mm`),
@@ -3563,7 +3711,7 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
         <div class="detail-section">
           <h4>${label} 的光学参数</h4>
           <div class="param-grid">${params}</div>
-          <div class="tiny-note">球镜取较平坦子午线（通常为 K1）。柱镜不再直接用 K2−K1，而是采用 Magome 2021 多因素回归（输入：角膜散光、性别、眼轴、年龄、平均 K；输出为正柱镜度，界面转换为负柱镜）；推导年龄 2–9 岁，10–18 岁为外推；模型残差约 0.53 D。当前输入不含轴位，因此只给柱镜度数、不给轴向；K 均值同时用于柱镜模型和 AL/CR。</div>
+          <div class="tiny-note">球镜取较平坦子午线（通常为 K1）。柱镜按年龄选择模型：6–8 岁为 Magome 2021 多因素回归（输入角膜散光、性别、眼轴、年龄、平均 K，输出框架平面正柱镜度）；9–18 岁为 Salvador-Roger 2024 年龄分层 Javal 规则（&lt;20 岁组，推导 7–18 岁；因输入不含轴位按顺规 WTR 近似，输出角膜平面正柱镜度后换算到框架平面）；19 岁使用 &lt;20 岁组（外推），20 岁及以上使用对应年龄组。界面统一转为负柱镜。Javal 只给柱镜度数、不给轴向；K 均值用于 AL/CR 与 6–8 岁 Magome 模型。</div>
         </div>
         <div class="detail-section">
           <h4>单因素影响（保持其它条件一致）</h4>
@@ -3582,8 +3730,8 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
           <h4>数据来源</h4>
           <div class="source-list">${sourceChipsHtml(eye)}</div>
         </div>
-        <div class="formula-mini">球镜 = SE(K1)（框架）　·　柱镜 = −C<sub>估计</sub>　·　等效球镜 = 球镜 + 柱镜/2<br>C<sub>估计</sub> = max(0, −2.877 + 0.911·C<sub>角膜</sub> + 0.077·sex + 0.055·AL − 0.028·age + 0.031·K<sub>均值</sub>)（正柱镜度；sex：男=1、女=0、未指定=0.5）<br>SE(K) = (F<sub>need</sub> − F<sub>eye</sub>) / (1 − (d/n)L)　·　F<sub>eye</sub> = K + L − (d/n)KL　·　F<sub>need</sub> = (1 − (d/n)K)·n/b</div>
-        <div class="disclaimer-mini">数据质量 ${escapeHtml(eye.quality.grade)} · ${escapeHtml(eye.quality.label)}。结果不是散瞳验光结果，不能用于配镜处方或诊断。</div>
+        <div class="formula-mini">球镜 = SE(K1)（框架）　·　柱镜 = −C<sub>估计</sub>　·　等效球镜 = 球镜 + 柱镜/2<br>6–8 岁：C<sub>估计</sub> = max(0, −2.877 + 0.911·C<sub>角膜</sub> + 0.077·sex + 0.055·AL − 0.028·age + 0.031·K<sub>均值</sub>)（框架平面正柱镜度）<br>9–18 岁：J0<sub>RA</sub> = 0.79·(C<sub>角膜</sub>/2) − 0.26；J45<sub>RA</sub> = −0.03；C<sub>估计</sub> = 2√(J0<sub>RA</sub>² + J45<sub>RA</sub>²)（角膜平面，界面换算到框架）<br>SE(K) = (F<sub>need</sub> − F<sub>eye</sub>) / (1 − (d/n)L)　·　F<sub>eye</sub> = K + L − (d/n)KL　·　F<sub>need</sub> = (1 − (d/n)K)·n/b</div>
+        <div class="disclaimer-mini">数据质量 ${escapeHtml(eye.quality.grade)} · ${escapeHtml(eye.quality.label)}。结果不是精准验光结果，不能用于配镜处方或诊断。</div>
       </div>
     </details>`;
   }
@@ -3617,7 +3765,7 @@ window.__STANDALONE_DATA__ = {"modelVersion":"1.0.0","generatedBy":"scripts/buil
       <div class="hero-caption">基于 <b>${escapeHtml(fmtNumber(eye.resolved.al_mm.value, 2))} mm</b> 眼轴 · K1 <b>${escapeHtml(fmtNumber(model.k1_d, 2))} D</b> · 晶状体先验 <b>${escapeHtml(fmtNumber(model.lens_power_d, 2))} D</b></div>
       <div class="hero-sc-line">
         <span>球镜 <b>${escapeHtml(fmtNumber(model.sphere_spectacle_d, 2, true))}</b> D</span>
-        <span title="Magome 2021 多因素回归；含眼内散光补偿；推导年龄 2–9 岁">柱镜（估计） <b>${escapeHtml(fmtNumber(model.cylinder_spectacle_d, 2, true))}</b> D</span>
+        <span title="按年龄选择柱镜模型；含眼内散光补偿；当前模型见拆解">柱镜（估计） <b>${escapeHtml(fmtNumber(model.cylinder_spectacle_d, 2, true))}</b> D</span>
         <span>等效球镜 <b>${escapeHtml(fmtNumber(model.se_spectacle_d, 2, true))}</b> D</span>
       </div>
       <div class="hero-chips">
